@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retreat 2026 · Wise for Salvation · St. George Coptic Orthodox Church</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0D2554;--blue-mid:#1A3A80;--blue-lt:#2A5298;
+  --gold:#B8860B;--gold-lt:#D4A017;--gold-bg:#FDF5DC;
+  --crimson:#8B1414;--cream:#FBF7EE;--cream2:#F3ECD8;
+  --white:#FFFFFF;--text:#1A1A2E;--textmid:#3A3A5C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Crimson Pro',serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:rgba(184,134,11,.4);border-radius:3px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;width:100%;z-index:1000;background:var(--blue);border-bottom:3px solid var(--gold-lt);height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;box-shadow:0 2px 20px rgba(13,37,84,.3)}
+.nav-brand{display:flex;align-items:center;gap:.65rem;cursor:pointer}
+.nav-brand .nc{font-size:1.5rem;color:var(--gold-lt);line-height:1}
+.nav-brand span{font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#FFF8E7}
+.nav-links{display:flex;list-style:none;gap:.1rem}
+.nav-links a{font-family:'Cinzel',serif;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,248,231,.75);padding:.45rem .72rem;border-radius:4px;cursor:pointer;transition:all .18s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:var(--gold-lt);background:rgba(212,160,23,.15)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--gold-lt);transition:.3s}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh;padding-top:68px}
+.page.active{display:block}
+
+/* ── SECTION HEADERS ── */
+.sec-head{text-align:center;padding:3.5rem 2rem 2rem}
+.sec-eyebrow{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:.75rem;margin-bottom:.85rem}
+.sec-eyebrow::before,.sec-eyebrow::after{content:'';height:1px;width:36px;background:rgba(184,134,11,.45)}
+.sec-title{font-family:'Cinzel Decorative',serif;font-size:clamp(1.7rem,4.5vw,2.8rem);color:var(--blue);margin-bottom:.5rem}
+.sec-sub{font-style:italic;color:var(--textmid);max-width:480px;margin:.5rem auto 0;font-size:1.05rem;line-height:1.6}
+
+/* ── HOME ── */
+#home{background:var(--blue);position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(212,160,23,.14) 0%,transparent 65%),radial-gradient(circle at 10% 80%,rgba(139,20,20,.22) 0%,transparent 50%),radial-gradient(circle at 90% 20%,rgba(42,82,152,.35) 0%,transparent 50%)}
+.hero-bg::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='70' height='70' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%23D4A017' stroke-width='.5' opacity='.18' fill='none'%3E%3Cline x1='35' y1='8' x2='35' y2='62'/%3E%3Cline x1='8' y1='26' x2='62' y2='26'/%3E%3C/g%3E%3C/svg%3E");background-size:70px 70px}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,var(--blue) 100%)}
+.hero-wrap{position:relative;z-index:1;min-height:calc(100vh - 68px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem 5rem}
+.hero-tag{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:1.5rem;opacity:0;animation:fadeUp .7s .15s forwards}
+.hero-cross{font-size:3rem;color:var(--gold-lt);margin-bottom:.75rem;line-height:1;opacity:0;animation:fadeUp .7s .3s forwards}
+.hero-title{font-family:'Cinzel Decorative',serif;font-weight:900;line-height:1.05;font-size:clamp(2.6rem,9vw,6.5rem);background:linear-gradient(135deg,#FFF8E7 0%,var(--gold-lt) 35%,#FFE08A 55%,#FFF8E7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.9rem;opacity:0;animation:fadeUp .7s .5s forwards}
+.hero-verse{font-family:'Cinzel',serif;font-size:.95rem;letter-spacing:.3em;color:#FFE08A;margin-bottom:.6rem;opacity:0;animation:fadeUp .7s .65s forwards}
+.hero-tagline{font-style:italic;font-size:1.35rem;color:rgba(255,248,231,.85);margin-bottom:2.5rem;opacity:0;animation:fadeUp .7s .8s forwards}
+.hero-rule{display:flex;align-items:center;gap:.9rem;margin-bottom:2.5rem;opacity:0;animation:fadeUp .7s .9s forwards}
+.hero-rule .rl{height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold-lt))}
+.hero-rule .rr{height:1px;width:70px;background:linear-gradient(90deg,var(--gold-lt),transparent)}
+.hero-rule .rc{color:var(--gold-lt);font-size:1.1rem}
+.info-cards{display:flex;gap:1.25rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp .7s 1.05s forwards}
+.ic{background:rgba(255,248,231,.08);border:1px solid rgba(212,160,23,.35);border-radius:10px;padding:1.1rem 1.6rem;text-align:center;min-width:160px;backdrop-filter:blur(4px)}
+.ic .lbl{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:.4rem}
+.ic .val{font-family:'Cinzel',serif;font-size:.9rem;color:#FFF8E7;line-height:1.55}
+.hero-cta{display:inline-block;margin-top:2rem;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:.85rem 2.2rem;background:var(--gold-lt);color:var(--blue);border-radius:4px;cursor:pointer;transition:all .2s;border:none;font-weight:700;opacity:0;animation:fadeUp .7s 1.1s forwards}
+.hero-cta:hover{background:#FFE08A;transform:translateY(-2px);box-shadow:0 6px 24px rgba(212,160,23,.4)}
+.hero-church{margin-top:2.5rem;font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(212,160,23,.7);opacity:0;animation:fadeUp .7s 1.25s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SCHEDULE ── */
+#schedule{background:var(--cream)}
+.day-tabs{display:flex;justify-content:center;gap:.5rem;padding:.5rem 2rem 2rem;flex-wrap:wrap}
+.day-tab{font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;padding:.7rem 1.8rem;border:2px solid rgba(13,37,84,.22);border-radius:6px;cursor:pointer;color:var(--blue-mid);background:var(--white);transition:all .22s;box-shadow:0 2px 8px rgba(13,37,84,.07)}
+.day-tab:hover{border-color:var(--blue-lt);background:#EEF2FF;color:var(--blue)}
+.day-tab.active{background:var(--blue);border-color:var(--blue);color:#FFF8E7;font-weight:700;box-shadow:0 4px 14px rgba(13,37,84,.3)}
+.day-sched{display:none;max-width:780px;margin:0 auto;padding:0 1.5rem 4rem}
+.day-sched.active{display:block}
+.sched-row{display:grid;grid-template-columns:190px 1fr auto;gap:1rem;align-items:start;padding:1.1rem 1.4rem;margin-bottom:.5rem;border-radius:10px;border-left:4px solid transparent;background:var(--white);box-shadow:0 1px 6px rgba(13,37,84,.06);transition:all .18s}
+.sched-row:hover{background:#EEF2FF;border-left-color:var(--blue-lt)}
+.sched-row.hl{border-left-color:var(--crimson);background:#FFF5F5}
+.sched-row.opt{border-left:3px dashed rgba(184,134,11,.5);background:var(--gold-bg)}
+.stime{font-family:'Cinzel',serif;font-size:.7rem;color:var(--blue-mid);padding-top:.18rem;white-space:nowrap}
+.sevent{font-family:'Cinzel',serif;font-size:.88rem;color:var(--text);line-height:1.35}
+.sspkr{font-style:italic;font-size:.9rem;color:var(--crimson);white-space:nowrap;text-align:right}
+
+/* ── SONGS ── */
+#songs{background:var(--cream2)}
+.songs-wrap{max-width:780px;margin:0 auto;padding:0 1.5rem 4rem}
+.song-item{border:1px solid rgba(13,37,84,.14);border-radius:10px;margin-bottom:.9rem;overflow:hidden;box-shadow:0 2px 10px rgba(13,37,84,.06)}
+.song-hd{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.4rem;cursor:pointer;background:var(--white);transition:background .18s}
+.song-hd:hover{background:#EEF2FF}
+.song-name{font-family:'Cinzel',serif;font-size:.95rem;color:var(--blue)}
+.song-lang{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.1em;color:var(--gold);margin-top:.2rem}
+.song-arr{color:var(--blue-lt);font-size:1.1rem;transition:transform .3s;flex-shrink:0}
+.song-item.open .song-arr{transform:rotate(180deg)}
+.song-bd{display:none;padding:1.8rem;border-top:2px solid var(--gold-bg);background:#FAFBFF}
+.song-item.open .song-bd{display:block}
+.song-bd p{font-size:1.05rem;line-height:2;color:var(--textmid);white-space:pre-line}
+.refrain-lbl{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--crimson);margin:1.2rem 0 .4rem;display:block}
+.refrain-txt{font-style:italic;color:var(--crimson);font-size:1.05rem;line-height:1.9;white-space:pre-line;border-left:3px solid rgba(139,20,20,.25);padding-left:1rem;margin-bottom:.75rem}
+
+/* ── LECTURES ── */
+#lectures{background:var(--cream)}
+.lec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.4rem;max-width:980px;margin:0 auto;padding:0 1.5rem 4rem}
+.lec-card{background:var(--white);border:1px solid rgba(13,37,84,.14);border-radius:14px;padding:2rem;transition:all .22s;position:relative;overflow:hidden;box-shadow:0 3px 16px rgba(13,37,84,.07)}
+.lec-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--crimson),var(--gold-lt),var(--blue-lt))}
+.lec-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(13,37,84,.15)}
+.lec-num{font-family:'Cinzel Decorative',serif;font-size:.62rem;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:.55rem}
+.lec-title{font-family:'Cinzel',serif;font-size:1.05rem;color:var(--blue);line-height:1.4;margin-bottom:1rem}
+.lec-spkr{display:flex;align-items:center;gap:.5rem;font-style:italic;font-size:.95rem;color:var(--crimson)}
+.lec-time{margin-top:.75rem;font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.1em;color:rgba(58,58,92,.45)}
+
+/* ── WORKSHOPS ── */
+#workshops{background:var(--cream2)}
+.ws-wrap{max-width:920px;margin:0 auto;padding:0 1.5rem 4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:1.8rem}
+.ws-card{background:var(--white);border:1px solid rgba(13,37,84,.14);border-radius:14px;padding:2.2rem;position:relative;overflow:hidden;transition:all .22s;box-shadow:0 3px 16px rgba(13,37,84,.07)}
+.ws-card::after{content:'&#10013;';position:absolute;bottom:-15px;right:18px;font-size:8rem;color:rgba(13,37,84,.04);pointer-events:none}
+.ws-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(13,37,84,.14)}
+.ws-badge{display:inline-block;font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--white);background:var(--blue);padding:.25rem .85rem;border-radius:3px;margin-bottom:1.1rem;font-weight:700}
+.ws-title{font-family:'Cinzel',serif;font-size:1.15rem;color:var(--blue);margin-bottom:.75rem}
+.ws-desc{font-size:1rem;line-height:1.75;color:var(--textmid)}
+.ws-time{margin-top:1.1rem;font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.1em;color:var(--crimson)}
+
+/* ── TRIVIA ── */
+#trivia{background:var(--cream)}
+.trivia-wrap{max-width:720px;margin:0 auto;padding:0 1.5rem 4rem}
+.round-picker{margin-bottom:1.5rem}
+.round-picker-label{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:.75rem;display:block;text-align:center}
+.round-btns{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.rnd-btn{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1rem;border:2px solid rgba(13,37,84,.22);border-radius:5px;cursor:pointer;color:var(--blue-mid);background:var(--white);transition:all .18s;min-width:82px}
+.rnd-btn:hover{border-color:var(--blue-lt);background:#EEF2FF}
+.rnd-btn.active{background:var(--blue);border-color:var(--blue);color:#FFF8E7;font-weight:700}
+.t-score{display:flex;align-items:center;justify-content:space-between;background:var(--blue);border-radius:10px;padding:.9rem 1.4rem;margin-bottom:1.5rem;box-shadow:0 4px 16px rgba(13,37,84,.22)}
+.t-slbl{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.15em;color:var(--gold-lt)}
+.t-sval{font-family:'Cinzel Decorative',serif;font-size:1.4rem;color:#FFE08A}
+.t-card{background:var(--white);border:1px solid rgba(13,37,84,.14);border-radius:14px;padding:2.2rem;box-shadow:0 3px 16px rgba(13,37,84,.07)}
+.q-num{font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.2em;color:var(--gold);margin-bottom:.9rem}
+.q-text{font-family:'Cinzel',serif;font-size:1.08rem;color:var(--blue);line-height:1.55;margin-bottom:1.75rem}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.q-opt{padding:.9rem 1.1rem;border:2px solid rgba(13,37,84,.14);border-radius:8px;background:var(--cream);cursor:pointer;font-family:'Crimson Pro',serif;font-size:.98rem;color:var(--text);transition:all .18s;text-align:left}
+.q-opt:hover{border-color:var(--blue-lt);background:#EEF2FF}
+.q-opt.correct{background:#E8F5E9;border-color:#4CAF50;color:#1B5E20}
+.q-opt.wrong{background:#FFEBEE;border-color:#E53935;color:#B71C1C}
+.t-fb{margin-top:1.3rem;padding:.9rem 1.1rem;border-radius:8px;font-style:italic;font-size:.96rem;display:none}
+.t-fb.cfb{background:#E8F5E9;color:#1B5E20;border:1px solid rgba(76,175,80,.4);display:block}
+.t-fb.wfb{background:#FFEBEE;color:#B71C1C;border:1px solid rgba(229,57,53,.3);display:block}
+.t-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.75rem}
+.btn{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:.7rem 1.6rem;border-radius:4px;cursor:pointer;transition:all .18s;border:none;font-weight:600}
+.btn-g{background:var(--blue);color:#FFF8E7}
+.btn-g:hover{background:var(--blue-lt)}
+.btn-ol{background:transparent;border:2px solid var(--blue);color:var(--blue)}
+.btn-ol:hover{background:#EEF2FF}
+.t-end{margin-top:1.4rem;text-align:center;font-family:'Cinzel',serif;font-size:.92rem;color:var(--blue);padding:1.1rem;background:var(--gold-bg);border-radius:8px;border:2px solid rgba(184,134,11,.3)}
+.round-title-badge{text-align:center;margin-bottom:1rem;font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--white);background:var(--crimson);display:inline-block;padding:.3rem 1.2rem;border-radius:3px;width:100%}
+
+/* ── GALLERY ── */
+#gallery{background:var(--cream2)}
+.upload-area{text-align:center;margin-bottom:1.75rem}
+.upload-lbl-btn{display:inline-block;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:.85rem 2.2rem;border:2px solid var(--blue);border-radius:6px;background:transparent;color:var(--blue);cursor:pointer;transition:all .2s;box-shadow:0 2px 10px rgba(13,37,84,.1)}
+.upload-lbl-btn:hover{background:var(--blue);color:#FFF8E7}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem;max-width:1080px;margin:0 auto;padding:0 1.5rem 4rem}
+.g-item{aspect-ratio:4/3;border-radius:10px;background:var(--white);border:2px solid rgba(13,37,84,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;cursor:pointer;transition:all .22s;box-shadow:0 2px 10px rgba(13,37,84,.06)}
+.g-item:hover{border-color:var(--blue-lt);transform:scale(1.025);box-shadow:0 8px 24px rgba(13,37,84,.16)}
+.g-cross{font-size:2.8rem;color:rgba(13,37,84,.18)}
+.g-ph{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.14em;color:rgba(13,37,84,.3)}
+
+/* ── VIDEOS ── */
+#videos{background:var(--cream)}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem;max-width:1080px;margin:0 auto;padding:0 1.5rem 4rem}
+.vid-card{background:var(--white);border:1px solid rgba(13,37,84,.13);border-radius:12px;overflow:hidden;transition:all .22s;box-shadow:0 3px 14px rgba(13,37,84,.07)}
+.vid-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(13,37,84,.14)}
+.vid-thumb{aspect-ratio:16/9;background:var(--cream2);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--cream2)}
+.vid-thumb .yt-embed{width:100%;height:100%;border:none}
+.play-wrap{width:58px;height:58px;border-radius:50%;background:rgba(13,37,84,.1);border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:1.4rem;cursor:pointer;transition:all .2s}
+.play-wrap:hover{background:var(--blue);color:#FFF8E7}
+.vid-info{padding:1.1rem 1.25rem}
+.vid-title{font-family:'Cinzel',serif;font-size:.88rem;color:var(--blue);margin-bottom:.4rem}
+.vid-desc{font-size:.9rem;color:var(--textmid)}
+.vid-url-row{padding:.75rem 1.25rem;border-top:1px solid rgba(13,37,84,.07);display:flex;gap:.5rem;align-items:center;background:#FAFBFF}
+.vid-url-inp{flex:1;background:var(--cream);border:1px solid rgba(13,37,84,.18);border-radius:4px;padding:.45rem .75rem;color:var(--text);font-family:'Crimson Pro',serif;font-size:.88rem;outline:none}
+.vid-url-inp:focus{border-color:var(--blue-lt)}
+.vid-url-btn{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.45rem .9rem;background:var(--blue);color:#FFF8E7;border:none;border-radius:4px;cursor:pointer;transition:.2s;font-weight:700}
+.vid-url-btn:hover{background:var(--blue-lt)}
+
+/* ── PASSWORD MODAL ── */
+.pw-overlay{display:none;position:fixed;inset:0;background:rgba(13,37,84,.55);z-index:2000;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.pw-overlay.show{display:flex}
+.pw-box{background:var(--white);border-radius:16px;padding:2.5rem 2rem;max-width:380px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(13,37,84,.35);position:relative;border-top:4px solid var(--gold-lt)}
+.pw-cross{font-size:2rem;color:var(--gold-lt);margin-bottom:.75rem;display:block}
+.pw-title{font-family:'Cinzel Decorative',serif;font-size:1.1rem;color:var(--blue);margin-bottom:.4rem}
+.pw-sub{font-style:italic;font-size:.95rem;color:var(--textmid);margin-bottom:1.5rem}
+.pw-inp{width:100%;border:2px solid rgba(13,37,84,.2);border-radius:8px;padding:.75rem 1rem;font-family:'Crimson Pro',serif;font-size:1rem;color:var(--text);outline:none;text-align:center;letter-spacing:.12em;margin-bottom:.75rem}
+.pw-inp:focus{border-color:var(--blue-lt)}
+.pw-inp.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pw-err{color:var(--crimson);font-size:.88rem;font-style:italic;margin-bottom:.75rem;min-height:1.2em}
+.pw-btns{display:flex;gap:.75rem;justify-content:center}
+.pw-btn-ok{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;padding:.72rem 1.75rem;background:var(--blue);color:#FFF8E7;border:none;border-radius:4px;cursor:pointer;transition:.2s;font-weight:700}
+.pw-btn-ok:hover{background:var(--blue-lt)}
+.pw-btn-cancel{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;padding:.72rem 1.75rem;background:transparent;color:var(--textmid);border:2px solid rgba(13,37,84,.2);border-radius:4px;cursor:pointer;transition:.2s}
+.pw-btn-cancel:hover{background:var(--cream2)}
+
+/* ── FOOTER ── */
+footer{background:var(--blue);border-top:3px solid var(--gold-lt);padding:2.2rem;text-align:center}
+footer .fc{font-size:1.8rem;color:var(--gold-lt);display:block;margin-bottom:.6rem}
+footer .fn{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:.2rem}
+footer .fl{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.15em;color:rgba(255,248,231,.45)}
+
+/* ── MOBILE ── */
+@media(max-width:820px){
+  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--blue);padding:.75rem;border-bottom:2px solid var(--gold-lt);gap:.15rem;z-index:999}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .sched-row{grid-template-columns:1fr;gap:.3rem}
+  .sspkr{text-align:left}
+  .q-opts{grid-template-columns:1fr}
+  .info-cards{flex-direction:column;width:100%;max-width:340px}
+  .ws-wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- PASSWORD MODAL -->
+<div class="pw-overlay" id="pwOverlay">
+  <div class="pw-box">
+    <span class="pw-cross">&#9769;</span>
+    <div class="pw-title">Restricted Access</div>
+    <p class="pw-sub">Enter the upload password to continue</p>
+    <input class="pw-inp" id="pwInp" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')pwSubmit()">
+    <div class="pw-err" id="pwErr"></div>
+    <div class="pw-btns">
+      <button class="pw-btn-ok" onclick="pwSubmit()">&#10003; Enter</button>
+      <button class="pw-btn-cancel" onclick="pwClose()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand" onclick="goPage('home')">
+    <span class="nc">&#9769;</span>
+    <span>Retreat 2026</span>
+  </div>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="goPage('home')" class="active">Home</a></li>
+    <li><a onclick="goPage('schedule')">Schedule</a></li>
+    <li><a onclick="goPage('songs')">Songs</a></li>
+    <li><a onclick="goPage('lectures')">Lectures</a></li>
+    <li><a onclick="goPage('workshops')">Workshops</a></li>
+    <li><a onclick="goPage('trivia')">Trivia</a></li>
+    <li><a onclick="goPage('gallery')">Gallery</a></li>
+    <li><a onclick="goPage('videos')">Videos</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-wrap">
+    <div class="hero-tag">&#10022; Servants Retreat &middot; 2026 &#10022;</div>
+    <div class="hero-cross">&#9769;</div>
+    <h1 class="hero-title">Wise for<br>Salvation</h1>
+    <div class="hero-verse">2 Timothy 3:15</div>
+    <p class="hero-tagline">Delivering God&rsquo;s Word to a New Generation</p>
+    <div class="hero-rule"><span class="rl"></span><span class="rc">&#10013;</span><span class="rr"></span></div>
+    <div class="info-cards">
+      <div class="ic">
+        <div class="lbl">Dates</div>
+        <div class="val">June 5 &ndash; 7, 2026<br>Fri &ndash; Sun</div>
+      </div>
+      <div class="ic">
+        <div class="lbl">Theme</div>
+        <div class="val" style="font-style:italic;font-family:'Crimson Pro',serif;font-size:.88rem">&ldquo;&hellip;from childhood you have<br>known the Holy Scriptures&rdquo;</div>
+      </div>
+      <div class="ic">
+        <div class="lbl">Speakers</div>
+        <div class="val">Fr. Abraham Azmy<br>Fr. Armia Toufiles</div>
+      </div>
+    </div>
+    <button class="hero-cta" onclick="goPage('schedule')">View Schedule &#10022;</button>
+    <div class="hero-church">&#10022; St. George Coptic Orthodox Church &middot; Brooklyn, NY &#10022;</div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="page" id="schedule">
+  <div class="sec-head">
+    <div class="sec-eyebrow">&#9769; Retreat 2026 &#9769;</div>
+    <h2 class="sec-title">Schedule</h2>
+  </div>
+  <div class="day-tabs">
+    <button class="day-tab active" onclick="showDay('fri',this)">&#10013; Friday, June 5</button>
+    <button class="day-tab" onclick="showDay('sat',this)">&#10013; Saturday, June 6</button>
+    <button class="day-tab" onclick="showDay('sun',this)">&#10013; Sunday, June 7</button>
+  </div>
+  <div class="day-sched active" id="fri">
+    <div class="sched-row"><span class="stime">08:00 &ndash; 09:00 PM</span><span class="sevent">Check In</span><span class="sspkr"></span></div>
+    <div class="sched-row"><span class="stime">09:00 &ndash; 09:30 PM</span><span class="sevent">Snacks / Refreshments</span><span class="sspkr"></span></div>
+    <div class="sched-row hl"><span class="stime">09:30 &ndash; 10:00 PM</span><span class="sevent">Prayer Meeting / Introduction to the Retreat Topic</span><span class="sspkr"></span></div>
+  </div>
+  <div class="day-sched" id="sat">
+    <div class="sched-row hl"><span class="stime">06:00 &ndash; 08:00 AM</span><span class="sevent">Liturgy</span><span class="sspkr"></span></div>
+    <div class="sched-row"><span class="stime">08:30 &ndash; 09:30 AM</span><span class="sevent">Breakfast</span><span class="sspkr"></span></div>
+    <div class="sched-row hl"><span class="stime">09:45 &ndash; 10:30 AM</span><span class="sevent">Lecture 1</span><span class="sspkr">Fr. Abraham Azmy</span></div>
+    <div class="sched-row"><span class="stime">10:30 &ndash; 11:15 AM</span><span class="sevent">Workshop 1</span><span class="sspkr"></span></div>
+    <div class="sched-row"><span class="stime">11:15 &ndash; 11:30 AM</span><span class="sevent">Bible Trivia / Snack Break</span><span class="sspkr"></span></div>
+    <div class="sched-row"><span class="stime">11:30 &ndash; 12:15 PM</span><span class="sevent">Workshop 2</span><span class="sspkr"></span></div>
+    <div class="sched-row"><span class="stime">12:30 &ndash; 01:30 PM</span><span class="sevent">Lunch</span><span class="sspkr"></span></div>
+    <div class="sched-row hl"><span class="stime">01:45 &ndash; 02:45 PM</span><span class="sevent">Lecture 2</span><span class="sspkr">Fr. Abraham Azmy</span></div>
+    <div class="sched-row"><span class="stime">02:45 &ndash; 04:00 PM</span><span class="sevent">Games / Activities / Hike</span><span class="sspkr"></span></div>
+    <div class="sched-row hl"><span class="stime">04:00 &ndash; 05:00 PM</span><span class="sevent">Lecture 3</span><span class="sspkr">Fr. Abraham Azmy</span></div>
+    <div class="sched-row"><span class="stime">05:30 &ndash; 06:30 PM</span><span class="sevent">Dinner</span><span class="sspkr"></span></div>
+    <div class="sched-row"><span class="stime">06:30 &ndash; 09:00 PM</span><span class="sevent">Fellowship / Activities / Free Time</span><span class="sspkr"></span></div>
+  </div>
+  <div class="day-sched" id="sun">
+    <div class="sched-row"><span class="stime">08:30 &ndash; 09:30 AM</span><span class="sevent">Breakfast</span><span class="sspkr"></span></div>
+    <div class="sched-row hl"><span class="stime">09:45 &ndash; 10:45 AM</span><span class="sevent">Lecture 4</span><span class="sspkr">Fr. Armia Toufiles</span></div>
+    <div class="sched-row"><span class="stime">10:45 &ndash; 11:15 AM</span><span class="sevent">Free Time / Activities</span><span class="sspkr"></span></div>
+    <div class="sched-row"><span class="stime">11:15 &ndash; 12:00 PM</span><span class="sevent">Check Out</span><span class="sspkr"></span></div>
+    <div class="sched-row opt"><span class="stime"></span><span class="sevent">&#10022; Optional: Visit St. John Patmos</span><span class="sspkr"></span></div>
+  </div>
+  <footer><span class="fc">&#9769;</span><div class="fn">St. George Coptic Orthodox Church</div><div class="fl">Brooklyn, NY &middot; June 5&ndash;7, 2026</div></footer>
+</section>
+
+<!-- SONGS -->
+<section class="page" id="songs">
+  <div class="sec-head">
+    <div class="sec-eyebrow">&#9769; Worship &#9769;</div>
+    <h2 class="sec-title">Songs &amp; Hymns</h2>
+    <p class="sec-sub">Selected songs for the retreat</p>
+  </div>
+  <div class="songs-wrap">
+    <div class="song-item">
+      <div class="song-hd" onclick="toggleSong(this)">
+        <div><div class="song-name">Forgive Me My Redeemer</div><div class="song-lang">English</div></div>
+        <span class="song-arr">&#9662;</span>
+      </div>
+      <div class="song-bd"><p id="s1"></p></div>
+    </div>
+    <div class="song-item">
+      <div class="song-hd" onclick="toggleSong(this)">
+        <div><div class="song-name">In the Midst of the Raging Sea</div><div class="song-lang">English</div></div>
+        <span class="song-arr">&#9662;</span>
+      </div>
+      <div class="song-bd" id="s2bd"></div>
+    </div>
+    <div class="song-item">
+      <div class="song-hd" onclick="toggleSong(this)">
+        <div><div class="song-name">Hold My Hand, O Lord</div><div class="song-lang">English</div></div>
+        <span class="song-arr">&#9662;</span>
+      </div>
+      <div class="song-bd"><p id="s3"></p></div>
+    </div>
+    <div class="song-item">
+      <div class="song-hd" onclick="toggleSong(this)">
+        <div><div class="song-name">No Eye Has Seen</div><div class="song-lang">English</div></div>
+        <span class="song-arr">&#9662;</span>
+      </div>
+      <div class="song-bd" id="s4bd"></div>
+    </div>
+    <div class="song-item">
+      <div class="song-hd" onclick="toggleSong(this)">
+        <div><div class="song-name">Of All Nations</div><div class="song-lang">English</div></div>
+        <span class="song-arr">&#9662;</span>
+      </div>
+      <div class="song-bd" id="s5bd"></div>
+    </div>
+    <div class="song-item">
+      <div class="song-hd" onclick="toggleSong(this)">
+        <div><div class="song-name">She Came With the Spices</div><div class="song-lang">English</div></div>
+        <span class="song-arr">&#9662;</span>
+      </div>
+      <div class="song-bd"><p id="s6"></p></div>
+    </div>
+  </div>
+  <footer><span class="fc">&#9769;</span><div class="fn">St. George Coptic Orthodox Church</div><div class="fl">Brooklyn, NY &middot; June 5&ndash;7, 2026</div></footer>
+</section>
+
+<!-- LECTURES -->
+<section class="page" id="lectures">
+  <div class="sec-head">
+    <div class="sec-eyebrow">&#9769; Teaching &#9769;</div>
+    <h2 class="sec-title">Lectures</h2>
+    <p class="sec-sub">Four sessions exploring 2 Timothy 3:15 and the calling of the faithful servant</p>
+  </div>
+  <div class="lec-grid">
+    <div class="lec-card"><div class="lec-num">&#10013; Lecture I &middot; Saturday Morning</div><div class="lec-title">What Does It Mean to be Wise for Salvation?</div><div class="lec-spkr"><span>&#10022;</span><span>Fr. Abraham Azmy</span></div><div class="lec-time">Saturday, June 6 &middot; 09:45 &ndash; 10:30 AM</div></div>
+    <div class="lec-card"><div class="lec-num">&#10013; Lecture II &middot; Saturday Afternoon</div><div class="lec-title">The Holy Scriptures: God&rsquo;s Living Word to Every Generation</div><div class="lec-spkr"><span>&#10022;</span><span>Fr. Abraham Azmy</span></div><div class="lec-time">Saturday, June 6 &middot; 01:45 &ndash; 02:45 PM</div></div>
+    <div class="lec-card"><div class="lec-num">&#10013; Lecture III &middot; Saturday Evening</div><div class="lec-title">Delivering the Word: The Servant&rsquo;s Role in the Church</div><div class="lec-spkr"><span>&#10022;</span><span>Fr. Abraham Azmy</span></div><div class="lec-time">Saturday, June 6 &middot; 04:00 &ndash; 05:00 PM</div></div>
+    <div class="lec-card"><div class="lec-num">&#10013; Lecture IV &middot; Sunday Morning</div><div class="lec-title">Equipping the Next Generation: A Call to Faithful Service</div><div class="lec-spkr"><span>&#10022;</span><span>Fr. Armia Toufiles</span></div><div class="lec-time">Sunday, June 7 &middot; 09:45 &ndash; 10:45 AM</div></div>
+  </div>
+  <footer><span class="fc">&#9769;</span><div class="fn">St. George Coptic Orthodox Church</div><div class="fl">Brooklyn, NY &middot; June 5&ndash;7, 2026</div></footer>
+</section>
+
+<!-- WORKSHOPS -->
+<section class="page" id="workshops">
+  <div class="sec-head">
+    <div class="sec-eyebrow">&#9769; Interactive &#9769;</div>
+    <h2 class="sec-title">Workshops</h2>
+    <p class="sec-sub">Hands-on sessions to explore and apply the retreat theme</p>
+  </div>
+  <div class="ws-wrap">
+    <div class="ws-card"><span class="ws-badge">Workshop 1</span><div class="ws-title">How to Study the Bible Effectively</div><div class="ws-desc">An interactive session exploring different methods of scripture study. Participants will work through passages from 2 Timothy together, discovering practical tools for deeper personal understanding and spiritual growth.</div><div class="ws-time">&#10013; Saturday, June 6 &middot; 10:30 &ndash; 11:15 AM</div></div>
+    <div class="ws-card"><span class="ws-badge">Workshop 2</span><div class="ws-title">Teaching God&rsquo;s Word to the Next Generation</div><div class="ws-desc">A practical workshop for servants focused on communication, creativity, and relevance. How do we make ancient scripture alive for today&rsquo;s youth? Participants collaborate on age-appropriate lesson ideas rooted in biblical truth.</div><div class="ws-time">&#10013; Saturday, June 6 &middot; 11:30 AM &ndash; 12:15 PM</div></div>
+  </div>
+  <footer><span class="fc">&#9769;</span><div class="fn">St. George Coptic Orthodox Church</div><div class="fl">Brooklyn, NY &middot; June 5&ndash;7, 2026</div></footer>
+</section>
+
+<!-- TRIVIA -->
+<section class="page" id="trivia">
+  <div class="sec-head">
+    <div class="sec-eyebrow">&#9769; Bible Trivia &#9769;</div>
+    <h2 class="sec-title">Test Your Knowledge</h2>
+    <p class="sec-sub">10 rounds &mdash; choose a round and answer 10 questions</p>
+  </div>
+  <div class="trivia-wrap">
+    <div class="round-picker">
+      <span class="round-picker-label">&#10013; Choose a Round &#10013;</span>
+      <div class="round-btns" id="roundBtns"></div>
+    </div>
+    <div class="t-score">
+      <span class="t-slbl">Score</span>
+      <span class="t-sval" id="scoreDisp">0 / 0</span>
+      <button class="btn" style="background:transparent;border:2px solid var(--gold-lt);color:var(--gold-lt);font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;padding:.5rem 1rem;border-radius:4px;cursor:pointer;" onclick="resetTrivia()">&#8635; Restart</button>
+    </div>
+    <div class="round-title-badge" id="roundBadge">Round 1 &mdash; 2 Timothy</div>
+    <div class="t-card" id="tCard">
+      <div class="q-num" id="qNum">Question 1 of 10</div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-opts" id="qOpts"></div>
+      <div class="t-fb" id="tFb"></div>
+      <div class="t-nav">
+        <span id="qProg" style="font-family:'Cinzel',serif;font-size:.65rem;color:rgba(58,58,92,.4)"></span>
+        <button class="btn btn-g" id="nextBtn" onclick="nextQ()" style="display:none">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+  <footer><span class="fc">&#9769;</span><div class="fn">St. George Coptic Orthodox Church</div><div class="fl">Brooklyn, NY &middot; June 5&ndash;7, 2026</div></footer>
+</section>
+
+<!-- GALLERY -->
+<section class="page" id="gallery">
+  <div class="sec-head">
+    <div class="sec-eyebrow">&#9769; Memories &#9769;</div>
+    <h2 class="sec-title">Photo Gallery</h2>
+    <p class="sec-sub">Capturing moments of faith, fellowship, and community</p>
+  </div>
+  <div class="upload-area" style="margin-top:1rem">
+    <button class="upload-lbl-btn" onclick="requestPw('gallery')">&#10022; Upload Photos</button>
+    <input type="file" id="imgUp" accept="image/*" multiple style="display:none" onchange="addImages(event)">
+  </div>
+  <div class="gallery-grid" id="gGrid">
+    <div class="g-item"><span class="g-cross">&#9769;</span><span class="g-ph">Photo 1</span></div>
+    <div class="g-item"><span class="g-cross">&#9769;</span><span class="g-ph">Photo 2</span></div>
+    <div class="g-item"><span class="g-cross">&#9769;</span><span class="g-ph">Photo 3</span></div>
+    <div class="g-item"><span class="g-cross">&#9769;</span><span class="g-ph">Photo 4</span></div>
+    <div class="g-item"><span class="g-cross">&#9769;</span><span class="g-ph">Photo 5</span></div>
+    <div class="g-item"><span class="g-cross">&#9769;</span><span class="g-ph">Photo 6</span></div>
+  </div>
+  <footer><span class="fc">&#9769;</span><div class="fn">St. George Coptic Orthodox Church</div><div class="fl">Brooklyn, NY &middot; June 5&ndash;7, 2026</div></footer>
+</section>
+
+<!-- VIDEOS -->
+<section class="page" id="videos">
+  <div class="sec-head">
+    <div class="sec-eyebrow">&#9769; Media &#9769;</div>
+    <h2 class="sec-title">Videos</h2>
+    <p class="sec-sub">Lectures, worship, and retreat highlights</p>
+  </div>
+  <div class="vid-grid" id="vidGrid"></div>
+  <footer><span class="fc">&#9769;</span><div class="fn">St. George Coptic Orthodox Church</div><div class="fl">Brooklyn, NY &middot; June 5&ndash;7, 2026</div></footer>
+</section>
+
+<script>
+/* ── NAVIGATION ── */
+function goPage(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  var lnk=document.querySelector('.nav-links a[onclick="goPage(\''+id+'\')"]');
+  if(lnk)lnk.classList.add('active');
+  window.scrollTo(0,0);
+  document.getElementById('navLinks').classList.remove('open');
+}
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+
+/* ── SCHEDULE TABS ── */
+function showDay(id,btn){
+  document.querySelectorAll('.day-sched').forEach(function(d){d.classList.remove('active')});
+  document.querySelectorAll('.day-tab').forEach(function(t){t.classList.remove('active')});
+  document.getElementById(id).classList.add('active');btn.classList.add('active');
+}
+
+/* ── SONG ACCORDION ── */
+function toggleSong(hd){hd.parentElement.classList.toggle('open')}
+
+/* ── SONG LYRICS ── */
+function mkP(txt){var p=document.createElement('p');p.textContent=txt;return p}
+function mkRef(txt){
+  var f=document.createDocumentFragment();
+  var l=document.createElement('span');l.className='refrain-lbl';l.textContent='Refrain';
+  var p=document.createElement('p');p.className='refrain-txt';p.textContent=txt;
+  f.appendChild(l);f.appendChild(p);return f;
+}
+var REF2="Jesus when He saw me, came to me quickly\nIn my despair and darkness, He opened my eyes\n(When I saw Him, I cried have mercy) (x2)\n(He came to me quickly and had mercy on me) (x2)";
+var REF4="(No eye has seen another God like You) (x2)\n(Who else but you could appear in the flames\nOr rescue a soul from the lion's den) (x2)\nWho lights the way when the darkness comes\nWith a blaze of love in a pillar of fire";
+var REF5="Of all nations of all tribes of all peoples\nOf all nations of all tribes of all tongues\nBefore the throne stand myriads of myriads (x2)\nComing from everywhere (x2)";
+
+document.getElementById('s1').textContent="(Forgive me my Redeemer\nAnd bless me O Lord Jesus) (x2)\n\n(My eyes are filled with tears\nPleading for forgiveness) (x2)\n\n(You are the living God\nVery soon you will come) (x2)\n\n(You'll come and forgive us\nAnd wipe away our tears) (x2)\n\n(With all the world's temptations\nWe fall into tribulations) (x2)\n\n(O strengthen us Lord Jesus\nWe are pleading O Lord) (x2)\n\n(Lord, overlook our sins\nBe gracious unto us) (x2)\n\n(And place Your hands upon us\nPlease bless us one and all) (x2)\n\n(We are Your hand's creation\nYour servants and Your children) (x2)\n\n(All sinners and believers\nLead us to still waters) (x2)\n\n(O Lord, we are not worthy\nYour gifts we're not deserving) (x2)\n\n(Your love is overwhelming\nIn reverence we bow down) (x2)\n\n(Our hearts You are seeking\nAnd blessed is the one listening) (x2)\n\n(With all his heart repenting\nAnd with no turning back) (x2)";
+
+(function(){
+  var b=document.getElementById('s2bd');
+  b.appendChild(mkP("In the midst of the raging sea,\nThere I was sailing\nThe waves were pounding me,\nMaking me afraid\n(And it seems that Christ has left me) (x2)\n(But I no longer see Him because of my weak faith) (x2)"));
+  b.appendChild(mkRef(REF2));
+  b.appendChild(mkP("The sounds of the angry waves,\nAgonized my ears\nDarkness of the creeping night,\nHas threatened my peace\n(And the tears, have not left my eyes) (x2)\n(And the sleepless nights, have overwhelmed me) (x2)"));
+  b.appendChild(mkRef(REF2));
+  b.appendChild(mkP("I took the oar and started rowing,\nBut my hopes have failed\nMy weakness and my ignorance,\nBrought more grief to me\n(And my Lord, at the shore sees me) (x2)\n(When will you come to me, and restore my hope?) (x2)"));
+  b.appendChild(mkRef(REF2));
+  b.appendChild(mkP("I was in despair and drowning,\nAnd my hope is torn\nI came to my beloved Jesus,\nOffering Him my tears\n(When He saw me, He had compassion on me) (x2)\n(He stretched out His sweet hand, and dried my tears) (x2)"));
+})();
+
+document.getElementById('s3').textContent="Hold my hand O Lord, like You held Peter's hand\nWhen he started to drown, You gently held his hand\n(Lifted him over the waves, and made him feel safe) (x2)\n(And me too O Lord, hold my hand) (x2)\n\nThe waves are strong for me, makes my heart tremble\nAnd the winds O Lord are strong, I'm not able to stand\n(When the ship goes up and down, and rocks are in the way) (x2)\n(Tell the waves to be calm, and hold me in Your arm) (x2)\n\nEnter my ship O Lord, and also in my life\nCast all my fear away, and heal all my pain\n(And dwell in my heart, and fill it with Your peace) (x2)\n(Never leave me alone, to walk in my path) (x2)\n\nMy faith O Lord is weak, strengthen my faith\nAnd if I ever doubt You, or get lost in the way\n(Bring me back to live, with You all my life) (x2)\n(You are my father Lord, Your heart is full of love) (x2)";
+
+(function(){
+  var b=document.getElementById('s4bd');
+  b.appendChild(mkP("No eye has seen another God like you\nWho opens the jails and shatters the chains (x2)\nWho parts the sea and behold there's a path\nNo mountain or barriers get in his way"));
+  b.appendChild(mkRef(REF4));
+  b.appendChild(mkRef("(Who else but you went to Calvary\nWho else paid my debts, carried my iniquity) (x2)\nAnd you promised me you're coming very soon\nTo take me to heaven for eternity"));
+})();
+
+(function(){
+  var b=document.getElementById('s5bd');
+  b.appendChild(mkRef(REF5));
+  b.appendChild(mkP("Coming from ailing and pain coming from a life of disdain\nDressed in heavenly array and on the strings they play\nThey were the ones He saved with the blood He gave (x2)\nI saw them waving as they came this way"));
+  b.appendChild(mkRef(REF5));
+  b.appendChild(mkP("Before judges they stand in chains they tied their hands\nIn justice they bore to with their eyes highly aimed\n(They were the ones He saved with the blood He gave) (x2)\nI saw them thanking as they came this way"));
+  b.appendChild(mkRef(REF5));
+  b.appendChild(mkP("In the furnace they stroll in prison as if at home\nIn the spirit they felt consoled in Christ they were absorbed\nThey were the ones He saved with the blood He gave (x2)\nI saw them cheering as they came this way"));
+  b.appendChild(mkRef(REF5));
+  b.appendChild(mkP("Despised and hated they were in grief they always stayed\nSafety and peace they had as they offer their praise\nThey were the ones He saved with the blood He gave (x2)\nI saw them victorious as they came this way"));
+  b.appendChild(mkRef(REF5));
+})();
+
+document.getElementById('s6').textContent="She came with the spices, to Thy tomb O Lord\nKnowing not that Thou above the earth had soared\nShe came void of all hope, She came expecting death\nForgetting the Life Giver, Who is the living bread\n\nIn trials and tribulations, Do we not do the same?\nLooking at our errors, Despairing in our blame?\nHow often do we wallow, Abandoning all hope?\nAs though on our own, With burden we could cope\n\nIf Peter lost all hope, When Our Lord exposed his sin\nLuke would not report the three thousand he would win\nIf Paul considered nothing, But his murderous past\nWould his inspired letters to this generation last?\n\nMoses' life was evil, All sins he did commit\nBut from this desert bandit, A shining lamp was lit\nIf Mary, Egypt's harlot, Had not tried to win His grace\nWould she now be in Heaven, Would she have won the race?\n\nOur Lord set an example, compelled we do the same\nFight, Strive, Persevere and on us will be no blame\nIf our loving Savior had not endured all pain\nWould mercy and salvation ever be our gain\n\nI come now with hope to Thy tomb O Lord\nKnowing that in truth, above the earth Thou soared\nI come now with joy, I come expecting life\nKnowing that through Thee, I can endure all strife";
+
+/* ══════════════ TRIVIA ══════════════ */
+var ROUNDS=[
+  {title:"Round 1 \u2014 2 Timothy",qs:[
+    {q:"What does Paul say Timothy has known since childhood, that makes him wise for salvation?",o:["The Holy Scriptures","The Church Traditions","The Creeds","The Prayers of the Apostles"],a:0,n:"'From childhood you have known the Holy Scriptures, which are able to make you wise for salvation.' (2 Tim 3:15)"},
+    {q:"According to 2 Timothy 3:16, all Scripture is given by inspiration of God and is profitable for which four things?",o:["Doctrine, reproof, correction, instruction in righteousness","Prayer, fasting, giving, praise","Faith, hope, love, peace","Wisdom, knowledge, understanding, counsel"],a:0,n:"2 Timothy 3:16 lists: doctrine, reproof, correction, and instruction in righteousness."},
+    {q:"In 2 Timothy 1:7, God has not given us a spirit of fear, but of what three things?",o:["Power, love, and a sound mind","Faith, hope, and love","Wisdom, patience, and grace","Joy, peace, and gentleness"],a:0,n:"'God has not given us a spirit of fear, but of power and of love and of a sound mind.' (2 Tim 1:7)"},
+    {q:"What does Paul call Timothy at the opening of 2 Timothy?",o:["My beloved son","My dear brother","My faithful servant","My fellow worker"],a:0,n:"Paul opens with 'To Timothy, a beloved son.' (2 Tim 1:2)"},
+    {q:"In 2 Timothy 2:15, what should a worker do with the Word of Truth?",o:["Rightly divide it","Memorize it fully","Teach it only to elders","Read it silently"],a:0,n:"'Be diligent to present yourself approved to God, a worker who does not need to be ashamed, rightly dividing the word of truth.' (2 Tim 2:15)"},
+    {q:"Who were Timothy's mother and grandmother, praised by Paul for their genuine faith?",o:["Lois and Eunice","Mary and Elizabeth","Ruth and Naomi","Priscilla and Lydia"],a:0,n:"'I call to remembrance the genuine faith in you, which dwelt first in your grandmother Lois and your mother Eunice.' (2 Tim 1:5)"},
+    {q:"In 2 Timothy 4:8, what crown is laid up for Paul and all who love Christ's appearing?",o:["Crown of righteousness","Crown of life","Crown of glory","Crown of gold"],a:0,n:"'There is laid up for me the crown of righteousness, which the Lord, the righteous Judge, will give to me on that Day.' (2 Tim 4:8)"},
+    {q:"What does Paul charge Timothy to do in 2 Timothy 4:2, and when?",o:["Preach the Word, in season and out of season","Pray always, night and day","Fast regularly, with joy","Serve the poor, in all circumstances"],a:0,n:"'Preach the word! Be ready in season and out of season.' (2 Tim 4:2)"},
+    {q:"Who does Paul say forsook him, having loved this present world? (2 Tim 4:10)",o:["Demas","Silas","Luke","Titus"],a:0,n:"'Demas has forsaken me, having loved this present world.' (2 Tim 4:10)"},
+    {q:"In 2 Timothy 4:17, what does Paul say the Lord did for him when he stood before his accusers?",o:["The Lord stood with him and strengthened him","The Lord sent an angel to defend him","The Lord silenced his enemies","The Lord freed him from prison"],a:0,n:"'But the Lord stood with me and strengthened me, so that the message might be preached fully.' (2 Tim 4:17)"}
+  ]},
+  {title:"Round 2 \u2014 Retreat Theme & Schedule",qs:[
+    {q:"What is the full theme verse of Retreat 2026?",o:["2 Timothy 3:15","John 3:16","Psalm 119:105","Romans 10:17"],a:0,n:"The retreat is built on 2 Timothy 3:15 — 'Wise for Salvation.'"},
+    {q:"What is the subtitle of the 2026 retreat?",o:["Delivering God's Word to a New Generation","Growing in Faith Together","Walking in the Spirit","Rooted in Christ"],a:0,n:"The retreat subtitle is 'Delivering God's Word to a New Generation.'"},
+    {q:"On what date does the retreat begin?",o:["Friday, June 5","Saturday, June 6","Friday, June 6","Sunday, June 7"],a:0,n:"The retreat begins on Friday, June 5, 2026."},
+    {q:"What is the very first event on Friday evening?",o:["Check In","Snacks and Refreshments","Prayer Meeting","Introduction to the topic"],a:0,n:"The first event is Check In from 8:00\u20139:00 PM."},
+    {q:"What time does the Saturday Liturgy begin?",o:["6:00 AM","7:00 AM","5:30 AM","8:00 AM"],a:0,n:"The Liturgy on Saturday runs from 6:00 to 8:00 AM."},
+    {q:"Who leads Lectures 1, 2, and 3 on Saturday?",o:["Fr. Abraham Azmy","Fr. Armia Toufiles","Both priests together","A guest speaker"],a:0,n:"Fr. Abraham Azmy leads all three Saturday lectures."},
+    {q:"Who leads Lecture 4 on Sunday morning?",o:["Fr. Armia Toufiles","Fr. Abraham Azmy","Fr. Abraham and Fr. Armia","A deacon"],a:0,n:"Fr. Armia Toufiles leads Lecture 4 on Sunday, June 7."},
+    {q:"What optional activity is listed for Sunday after check-out?",o:["Visit St. John Patmos","A hike in the park","A boat tour","Evening Vespers"],a:0,n:"The schedule lists an optional visit to St. John Patmos after checkout."},
+    {q:"What activity takes place from 2:45 to 4:00 PM on Saturday?",o:["Games / Activities / Hike","Lecture 3","Free Time","Workshop 3"],a:0,n:"Games, Activities, and Hike are scheduled from 2:45\u20134:00 PM Saturday."},
+    {q:"How many workshops are there in the retreat?",o:["2","3","4","1"],a:0,n:"There are two workshops: Workshop 1 and Workshop 2, both on Saturday morning."}
+  ]},
+  {title:"Round 3 \u2014 Coptic Church History",qs:[
+    {q:"Who brought Christianity to Egypt and founded the Coptic Church?",o:["St. Mark the Evangelist","St. Paul the Apostle","St. Peter","St. Barnabas"],a:0,n:"St. Mark the Evangelist brought the faith to Alexandria, Egypt, around 42 AD."},
+    {q:"The word 'Coptic' is derived from the Greek word for which country?",o:["Egypt (Aigyptos)","Ethiopia","Persia","Babylon"],a:0,n:"'Copt' comes from the Greek 'Aigyptos,' meaning Egypt."},
+    {q:"Who is considered the father of Christian monasticism?",o:["St. Anthony the Great","St. Pachomius","St. Macarius","St. Bishoy"],a:0,n:"St. Anthony the Great (251\u2013356 AD) is universally recognized as the father of Christian monasticism."},
+    {q:"In which Egyptian city was St. Mark martyred?",o:["Alexandria","Cairo","Luxor","Aswan"],a:0,n:"St. Mark was martyred in Alexandria, Egypt, around 68 AD."},
+    {q:"What dialect of the Coptic language is used in the liturgy today?",o:["Bohairic","Sahidic","Fayyumic","Akhmimic"],a:0,n:"The Bohairic dialect of the Coptic language is used in the liturgy today."},
+    {q:"Which council in 451 AD led to the separation of the Coptic Church from the Byzantine Church?",o:["Council of Chalcedon","Council of Nicaea","Council of Ephesus","Council of Constantinople"],a:0,n:"The Council of Chalcedon (451 AD) led to the split over the nature of Christ."},
+    {q:"What title is given to the Coptic Pope?",o:["Pope of Alexandria and Patriarch of All Africa","Pope of Rome","Ecumenical Patriarch","Archbishop of Canterbury"],a:0,n:"The full title is Pope of Alexandria and Patriarch of All Africa on the Holy Apostolic See of Saint Mark."},
+    {q:"Who is St. Demiana in Coptic tradition?",o:["A Coptic martyr who died with 40 virgins","The mother of the first Coptic Pope","A desert nun who lived 90 years alone","The first woman deacon"],a:0,n:"St. Demiana was a Coptic martyr who refused to deny her faith and was martyred along with 40 virgins."},
+    {q:"Which saint is known by the Copts as 'the Apostolic Pillar of Orthodoxy'?",o:["St. Athanasius","St. Cyril","St. Basil","St. Gregory"],a:0,n:"St. Athanasius of Alexandria is called the 'Pillar of Orthodoxy' for defending the true nature of Christ."},
+    {q:"What does the Coptic cross (with a loop at the top) symbolize?",o:["Eternal life through Christ","The power of the Roman Empire","The four Gospels","The Holy Trinity"],a:0,n:"The Coptic cross incorporates the ancient Egyptian ankh symbol, representing eternal life granted through Christ."}
+  ]},
+  {title:"Round 4 \u2014 Paul's Epistles",qs:[
+    {q:"What are the three 'Pastoral Epistles' written by Paul?",o:["1 Timothy, 2 Timothy, Titus","Romans, Galatians, Ephesians","Colossians, Philippians, Philemon","Hebrews, James, 1 Peter"],a:0,n:"The Pastoral Epistles are 1 Timothy, 2 Timothy, and Titus, addressed to individual church leaders."},
+    {q:"In which epistle does Paul write 'I can do all things through Christ who strengthens me'?",o:["Philippians","Colossians","Ephesians","Romans"],a:0,n:"Philippians 4:13 — 'I can do all things through Christ who strengthens me.'"},
+    {q:"What was Paul's name before his conversion?",o:["Saul","Simon","Samuel","Silas"],a:0,n:"Paul was originally named Saul of Tarsus before his dramatic conversion on the road to Damascus (Acts 9)."},
+    {q:"In which epistle does Paul describe the full 'armor of God'?",o:["Ephesians","Romans","Galatians","Colossians"],a:0,n:"The armor of God is described in Ephesians 6:10\u201318."},
+    {q:"What does Paul call himself in Ephesians 3:1?",o:["The prisoner of Christ Jesus","The servant of all","The least of the Apostles","The bond-slave of God"],a:0,n:"'I, Paul, the prisoner of Christ Jesus for you Gentiles.' (Eph 3:1)"},
+    {q:"Which of Paul's epistles is the shortest?",o:["Philemon","Titus","2 Timothy","Jude"],a:0,n:"The Epistle to Philemon is the shortest of Paul's letters, with only 25 verses."},
+    {q:"In 1 Corinthians 13, which of these does Paul say is the greatest?",o:["Love (charity)","Faith","Hope","Wisdom"],a:0,n:"'And now abide faith, hope, love, these three; but the greatest of these is love.' (1 Cor 13:13)"},
+    {q:"Where was Paul when he wrote the 'Prison Epistles' (Ephesians, Philippians, Colossians, Philemon)?",o:["Rome","Jerusalem","Corinth","Athens"],a:0,n:"Paul wrote the Prison Epistles during his Roman imprisonment, around 60\u201362 AD."},
+    {q:"In which epistle does Paul list the fruits of the Spirit?",o:["Galatians","Romans","Colossians","Titus"],a:0,n:"The fruits of the Spirit appear in Galatians 5:22\u201323."},
+    {q:"What companion of Paul was with him in Rome and authored the Gospel of Luke?",o:["Luke the physician","Barnabas","Silas","Timothy"],a:0,n:"Luke, the beloved physician and author of the Gospel of Luke and Acts, was with Paul in Rome (2 Tim 4:11)."}
+  ]},
+  {title:"Round 5 \u2014 Old Testament",qs:[
+    {q:"Who wrote most of the Book of Psalms?",o:["King David","King Solomon","Moses","Asaph"],a:0,n:"The majority of the 150 Psalms are attributed to King David."},
+    {q:"Which Old Testament figure was known for his extraordinary patience?",o:["Job","Daniel","Moses","Elijah"],a:0,n:"Job is the biblical model of patience, enduring great suffering while remaining faithful to God."},
+    {q:"Who interpreted Pharaoh's two dreams in Egypt?",o:["Joseph","Moses","Daniel","Isaiah"],a:0,n:"Joseph interpreted Pharaoh's dreams about seven fat and seven thin cows, predicting seven years of plenty followed by famine (Gen 41)."},
+    {q:"In which book do we find the Ten Commandments given to Moses?",o:["Exodus","Leviticus","Numbers","Deuteronomy"],a:0,n:"The Ten Commandments were first given in Exodus 20, and repeated in Deuteronomy 5."},
+    {q:"What did Solomon ask God for when given the chance to ask for anything?",o:["Wisdom","Long life","Riches","Victory over enemies"],a:0,n:"Solomon asked for wisdom and an understanding heart to govern the people (1 Kings 3:9)."},
+    {q:"Who was thrown into the lions' den for continuing to pray to God?",o:["Daniel","Shadrach","Meshach","Elijah"],a:0,n:"Daniel was cast into the lions' den for praying to God, but was miraculously protected (Dan 6)."},
+    {q:"Which prophet was swallowed by a large fish?",o:["Jonah","Elijah","Isaiah","Ezekiel"],a:0,n:"Jonah was swallowed by a great fish after fleeing God's call to preach in Nineveh (Jonah 1)."},
+    {q:"What is the first book of the Bible?",o:["Genesis","Exodus","Leviticus","Numbers"],a:0,n:"Genesis is the first book of the Bible, recording creation, the fall, and the patriarchs."},
+    {q:"Who built the ark according to God's instructions?",o:["Noah","Abraham","Moses","Enoch"],a:0,n:"God commanded Noah to build the ark to save his family and animals from the flood (Gen 6)."},
+    {q:"Psalm 23 begins with 'The Lord is my shepherd.' Who wrote it?",o:["David","Solomon","Asaph","Moses"],a:0,n:"Psalm 23, the beloved shepherd psalm, was written by King David."}
+  ]},
+  {title:"Round 6 \u2014 New Testament",qs:[
+    {q:"How many books are in the New Testament?",o:["27","26","29","30"],a:0,n:"The New Testament contains 27 books, from Matthew to Revelation."},
+    {q:"Who baptized Jesus in the Jordan River?",o:["John the Baptist","Peter","Philip","Andrew"],a:0,n:"John the Baptist baptized Jesus in the Jordan River (Matthew 3:13\u201317)."},
+    {q:"What was the first miracle of Jesus recorded in the Gospel of John?",o:["Turning water into wine","Healing a blind man","Raising Lazarus","Walking on water"],a:0,n:"Jesus turned water into wine at the wedding in Cana of Galilee (John 2:1\u201311)."},
+    {q:"Who was the first Christian martyr?",o:["St. Stephen","St. James","St. Peter","St. Paul"],a:0,n:"St. Stephen was stoned to death and is recognized as the first Christian martyr (Acts 7)."},
+    {q:"What does Jesus say is the greatest commandment?",o:["Love the Lord your God with all your heart","Love your neighbor as yourself","Keep the Sabbath holy","Honor your father and mother"],a:0,n:"'You shall love the Lord your God with all your heart, with all your soul, and with all your mind.' (Matt 22:37)"},
+    {q:"In which city was Jesus born?",o:["Bethlehem","Nazareth","Jerusalem","Capernaum"],a:0,n:"Jesus was born in Bethlehem of Judea, fulfilling the prophecy of Micah 5:2."},
+    {q:"Who denied Jesus three times before the rooster crowed?",o:["Peter","Thomas","Judas","Andrew"],a:0,n:"Peter denied knowing Jesus three times on the night of His arrest (Luke 22:54\u201362)."},
+    {q:"Who wrote the Book of Revelation?",o:["John the Apostle","Paul","Peter","Luke"],a:0,n:"The Book of Revelation was written by the Apostle John while exiled on the island of Patmos."},
+    {q:"What does the word 'Gospel' literally mean?",o:["Good News","Holy Word","Sacred Writing","True Story"],a:0,n:"'Gospel' comes from the Old English 'godspell,' a translation of the Greek 'euangelion,' meaning 'Good News.'"},
+    {q:"On the Day of Pentecost, how many people were baptized after Peter's sermon?",o:["About 3,000","About 5,000","About 1,000","About 500"],a:0,n:"'Then those who gladly received his word were baptized; and that day about three thousand souls were added.' (Acts 2:41)"}
+  ]},
+  {title:"Round 7 \u2014 Coptic Saints",qs:[
+    {q:"What is St. George of Lydda best known for in Christian tradition?",o:["Martyrdom and courage in refusing to deny Christ","Founding the first monastery","Writing the Coptic liturgy","Translating the Bible into Coptic"],a:0,n:"St. George is celebrated for his courageous martyrdom under Emperor Diocletian, refusing to deny his Christian faith."},
+    {q:"Who is called 'the father of monks' in the Coptic Church?",o:["St. Anthony the Great","St. Pachomius","St. Macarius","St. Bishoy"],a:0,n:"St. Anthony the Great is universally called the father of monasticism in both Eastern and Western Christianity."},
+    {q:"St. Mary of Egypt was known for what life-changing event at the Holy Sepulcher?",o:["Being prevented from entering the church by an unseen force, leading to her repentance","Receiving a vision of Christ","Healing the sick through prayer","Writing the Agpeya (Book of Hours)"],a:0,n:"St. Mary of Egypt was blocked from entering the church by an unseen force, causing her to repent before an icon of the Virgin Mary."},
+    {q:"St. Demiana and how many companions were martyred together?",o:["40 virgins","12 disciples","7 deacons","3 brothers"],a:0,n:"St. Demiana was martyred along with her 40 virgin companions during the Diocletianic persecution."},
+    {q:"Pope Cyril VI is venerated in the Coptic Church as a saint known especially for what?",o:["Miracles and healing","Founding new churches","Writing the Coptic liturgy","Establishing monasteries in America"],a:0,n:"Pope Cyril VI (1902\u20131971) was canonized for his holy life and numerous miraculous healings."},
+    {q:"What is the name of the Coptic monastery associated with St. Anthony, one of the oldest in the world?",o:["Monastery of St. Anthony","Monastery of St. Bishoy","Monastery of St. Macarius","Monastery of the Virgin"],a:0,n:"The Monastery of St. Anthony in the Eastern Desert of Egypt, founded in the 4th century, is one of the oldest Christian monasteries in the world."},
+    {q:"Which saint defended the orthodox doctrine that Christ is fully God ('Homo-ousios') against the Arian heresy?",o:["St. Athanasius of Alexandria","St. Basil the Great","St. Gregory of Nazianzus","St. John Chrysostom"],a:0,n:"St. Athanasius ('Athanasius contra mundum' \u2014 Athanasius against the world) defended the full divinity of Christ at Nicaea."},
+    {q:"What was the occupation of St. Luke, one of the four Evangelists?",o:["A physician","A fisherman","A tax collector","A tentmaker"],a:0,n:"St. Luke is described as 'the beloved physician' by Paul in Colossians 4:14."},
+    {q:"Which Coptic pope is the current spiritual leader of the Coptic Orthodox Church?",o:["Pope Tawadros II","Pope Shenouda III","Pope Cyril VI","Pope Dioscorus"],a:0,n:"Pope Tawadros II became the 118th Pope of Alexandria in November 2012."},
+    {q:"St. Bishoy is known in Coptic tradition for what act of great devotion?",o:["Washing the feet of Christ who appeared to him as a stranger","Writing the Divine Liturgy","Baptizing thousands in Egypt","Building the first Coptic church in Alexandria"],a:0,n:"According to Coptic tradition, Christ appeared to St. Bishoy as a poor elder, and the saint washed His feet in an act of deep humility."}
+  ]},
+  {title:"Round 8 \u2014 Books of the Bible",qs:[
+    {q:"Which book of the Bible has the most chapters (150)?",o:["Psalms","Proverbs","Isaiah","Jeremiah"],a:0,n:"The Book of Psalms contains 150 chapters, making it the longest book in the Bible."},
+    {q:"Which book records Paul's dramatic conversion on the road to Damascus?",o:["Acts","Galatians","Romans","2 Corinthians"],a:0,n:"Paul's conversion is recorded in Acts 9, and also referenced by Paul himself in Galatians 1."},
+    {q:"Which book begins with 'In the beginning was the Word, and the Word was with God'?",o:["John","Genesis","Hebrews","Revelation"],a:0,n:"The Gospel of John begins with this majestic prologue (John 1:1)."},
+    {q:"Which book contains the Sermon on the Mount in its most complete form?",o:["Matthew","Luke","Mark","John"],a:0,n:"The Sermon on the Mount is found in Matthew 5\u20137."},
+    {q:"In which book does Paul write the famous 'love chapter' (chapter 13)?",o:["1 Corinthians","Ephesians","Colossians","Romans"],a:0,n:"1 Corinthians 13 is the famous chapter on love: 'Love is patient, love is kind...'"},
+    {q:"Which book records the Ten Plagues of Egypt?",o:["Exodus","Numbers","Leviticus","Genesis"],a:0,n:"The Ten Plagues are recorded in Exodus chapters 7\u201312."},
+    {q:"Which book records the story of the Prodigal Son?",o:["Luke","Matthew","Mark","John"],a:0,n:"The Parable of the Prodigal Son is found in Luke 15:11\u201332."},
+    {q:"Which book ends with a description of the New Jerusalem?",o:["Revelation","Hebrews","Jude","2 Peter"],a:0,n:"The Book of Revelation ends with the vision of the New Jerusalem coming down from heaven (Rev 21\u201322)."},
+    {q:"The shortest verse in the Bible, 'Jesus wept,' is found in which book?",o:["John","Luke","Mark","Matthew"],a:0,n:"'Jesus wept.' is found in John 11:35, at the tomb of Lazarus."},
+    {q:"Which book of the Bible records the giving of the Law at Mount Sinai?",o:["Exodus","Leviticus","Deuteronomy","Numbers"],a:0,n:"The Law (including the Ten Commandments) was given at Mount Sinai, recorded in Exodus 19\u201320."}
+  ]},
+  {title:"Round 9 \u2014 The Gospels",qs:[
+    {q:"Which Gospel is believed to have been written first?",o:["Mark","Matthew","Luke","John"],a:0,n:"Most scholars agree that the Gospel of Mark was written first, around 65\u201370 AD."},
+    {q:"Which Gospel begins with a genealogy tracing Jesus back to Abraham?",o:["Matthew","Luke","Mark","John"],a:0,n:"Matthew 1:1\u201317 traces Jesus' lineage from Abraham to Joseph."},
+    {q:"Which Gospel is addressed to someone named Theophilus?",o:["Luke","Mark","John","Matthew"],a:0,n:"Luke addresses his Gospel to 'the most excellent Theophilus' (Luke 1:3). Acts is also addressed to Theophilus."},
+    {q:"In which Gospel does Jesus say 'I am the way, the truth, and the life'?",o:["John","Matthew","Luke","Mark"],a:0,n:"'Jesus said to him, I am the way, the truth, and the life.' (John 14:6)"},
+    {q:"In which Gospel does the angel Gabriel appear to Mary at the Annunciation?",o:["Luke","Matthew","Mark","John"],a:0,n:"The Annunciation is recorded in Luke 1:26\u201338, where Gabriel announces to Mary that she will conceive the Son of God."},
+    {q:"Which Gospel records the Parable of the Good Samaritan?",o:["Luke","Matthew","Mark","John"],a:0,n:"The Parable of the Good Samaritan is found only in Luke 10:25\u201337."},
+    {q:"In which Gospel does Jesus raise Lazarus from the dead after four days?",o:["John","Luke","Matthew","Mark"],a:0,n:"The raising of Lazarus is recorded only in John 11:1\u201344."},
+    {q:"Which Gospel contains the Beatitudes beginning with 'Blessed are the poor in spirit'?",o:["Matthew","Luke","Mark","John"],a:0,n:"The Beatitudes are found in Matthew 5:3\u201312 (Sermon on the Mount)."},
+    {q:"In the Transfiguration, who appeared alongside Jesus on the mountain?",o:["Moses and Elijah","Abraham and Elijah","Moses and Elisha","Enoch and Elijah"],a:0,n:"Moses and Elijah appeared with Jesus at the Transfiguration (Matt 17:3, Mark 9:4, Luke 9:30)."},
+    {q:"In which Gospel does Jesus meet the Samaritan woman at the well?",o:["John","Luke","Matthew","Mark"],a:0,n:"The story of Jesus and the Samaritan woman at Jacob's Well is found in John 4:1\u201342."}
+  ]},
+  {title:"Round 10 \u2014 Christian Faith & Sacraments",qs:[
+    {q:"What does 'Theotokos' mean, the title given to the Virgin Mary?",o:["God-bearer / Mother of God","Blessed among women","Queen of Heaven","Star of the Sea"],a:0,n:"'Theotokos' (Greek) means 'God-bearer' or 'Mother of God,' affirmed at the Council of Ephesus in 431 AD."},
+    {q:"What does 'Alleluia' mean?",o:["Praise the Lord","Amen, so be it","Holy, holy, holy","Glory to God"],a:0,n:"'Alleluia' or 'Hallelujah' is Hebrew for 'Praise the Lord' (Hallelu-Yah)."},
+    {q:"What are the three persons of the Holy Trinity?",o:["Father, Son, and Holy Spirit","God, Christ, and Angels","Creator, Redeemer, and Comforter","Lord, Savior, and Guide"],a:0,n:"The Trinity is one God in three persons: the Father, the Son, and the Holy Spirit."},
+    {q:"What does the Sacrament of the Eucharist (Holy Communion) represent?",o:["The Body and Blood of Christ","A memorial of the Last Supper only","A symbol of Christian brotherhood","A blessing of bread and wine"],a:0,n:"In the Coptic Orthodox tradition, the Eucharist truly is the Body and Blood of Christ, not a mere symbol."},
+    {q:"What does 'Amen' mean?",o:["So be it / Truly","Praise God","Thanks be to God","Have mercy on us"],a:0,n:"'Amen' is Hebrew/Greek meaning 'truly,' 'so be it,' or 'I affirm this.'"},
+    {q:"What does Baptism symbolize according to Paul in Romans 6?",o:["Death and resurrection with Christ","Cleansing from original sin only","Joining the visible church","Receiving the Holy Spirit only"],a:0,n:"'We were buried with Him through baptism into death, that just as Christ was raised from the dead... we also should walk in newness of life.' (Rom 6:4)"},
+    {q:"What was decided at the Council of Nicaea in 325 AD?",o:["That Jesus Christ is fully God, co-equal and co-eternal with the Father","That the Pope has supreme authority","That the Bible consists of 66 books","That Sunday should be the day of worship"],a:0,n:"The Council of Nicaea affirmed the full divinity of Christ against Arianism, producing the Nicene Creed."},
+    {q:"Which of the seven sacraments is known as 'the Sacrament of Repentance'?",o:["Confession (Repentance)","Baptism","Eucharist","Marriage"],a:0,n:"Confession, or the Sacrament of Repentance, involves confessing sins to God before a priest and receiving absolution."},
+    {q:"The Coptic Church observes how many sacraments?",o:["Seven","Three","Two","Nine"],a:0,n:"The Coptic Orthodox Church recognizes seven sacraments: Baptism, Chrismation, Eucharist, Confession, Unction of the Sick, Matrimony, and Holy Orders."},
+    {q:"What does 'Orthodox' literally mean?",o:["Right belief / correct glory (worship)","Ancient tradition","Eastern Church","Unchanging faith"],a:0,n:"'Orthodox' comes from Greek: 'orthos' (correct/right) + 'doxa' (glory/belief), meaning right belief or correct worship."}
+  ]}
+];
+
+var curRound=0, curQ=0, curScore=0, answered=false;
+
+function buildRoundBtns(){
+  var c=document.getElementById('roundBtns');c.innerHTML='';
+  ROUNDS.forEach(function(r,i){
+    var b=document.createElement('button');b.className='rnd-btn'+(i===0?' active':'');
+    b.textContent='Round '+(i+1);
+    b.onclick=(function(idx){return function(){selectRound(idx,b)}})(i);
+    c.appendChild(b);
+  });
+}
+
+function selectRound(i, btn){
+  curRound=i; curQ=0; curScore=0; answered=false;
+  document.querySelectorAll('.rnd-btn').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  document.getElementById('scoreDisp').textContent='0 / 0';
+  document.getElementById('roundBadge').textContent=ROUNDS[i].title;
+  var prev=document.getElementById('tCard').querySelector('.t-end');if(prev)prev.remove();
+  loadQ();
+}
+
+function loadQ(){
+  var q=ROUNDS[curRound].qs[curQ];
+  document.getElementById('qNum').textContent='Question '+(curQ+1)+' of 10';
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('tFb').className='t-fb';document.getElementById('tFb').textContent='';
+  document.getElementById('nextBtn').style.display='none';
+  document.getElementById('qProg').textContent=(curQ+1)+' / 10';
+  answered=false;
+  var c=document.getElementById('qOpts');c.innerHTML='';
+  var prev=document.getElementById('tCard').querySelector('.t-end');if(prev)prev.remove();
+  q.o.forEach(function(opt,i){
+    var b=document.createElement('button');b.className='q-opt';b.textContent=opt;
+    b.onclick=(function(idx){return function(){answerQ(idx)}})(i);
+    c.appendChild(b);
+  });
+}
+
+function answerQ(i){
+  if(answered)return;answered=true;
+  var q=ROUNDS[curRound].qs[curQ];
+  var opts=document.querySelectorAll('.q-opt');
+  opts[q.a].classList.add('correct');
+  var fb=document.getElementById('tFb');
+  if(i===q.a){curScore++;opts[i].classList.add('correct');fb.textContent='\u2726 Correct! '+q.n;fb.className='t-fb cfb';}
+  else{opts[i].classList.add('wrong');fb.textContent='\u271D Not quite. '+q.n;fb.className='t-fb wfb';}
+  document.getElementById('scoreDisp').textContent=curScore+' / '+ROUNDS[curRound].qs.length;
+  if(curQ<9){document.getElementById('nextBtn').style.display='block';}
+  else{setTimeout(function(){
+    var msg=curScore>=8?'\uD83C\uDFC6 Excellent! Truly wise for salvation!':curScore>=5?'\u271D Well done! Keep diving into scripture.':'\uD83D\uDCDA Keep studying \u2014 God\'s Word is an infinite treasure!';
+    var d=document.createElement('div');d.className='t-end';d.textContent=msg+' ('+curScore+'/10)';
+    document.getElementById('tCard').appendChild(d);
+  },400);}
+}
+
+function nextQ(){curQ++;loadQ();}
+
+function resetTrivia(){
+  curQ=0;curScore=0;answered=false;
+  document.getElementById('scoreDisp').textContent='0 / 0';
+  var prev=document.getElementById('tCard').querySelector('.t-end');if(prev)prev.remove();
+  loadQ();
+}
+
+buildRoundBtns();
+loadQ();
+
+/* ── PASSWORD MODAL ── */
+var pwTarget=null;
+var CORRECT_PW='Nabil2026';
+
+function requestPw(target){
+  pwTarget=target;
+  document.getElementById('pwInp').value='';
+  document.getElementById('pwErr').textContent='';
+  document.getElementById('pwOverlay').classList.add('show');
+  setTimeout(function(){document.getElementById('pwInp').focus();},100);
+}
+
+function pwClose(){
+  document.getElementById('pwOverlay').classList.remove('show');
+  pwTarget=null;
+}
+
+function pwSubmit(){
+  var v=document.getElementById('pwInp').value;
+  if(v===CORRECT_PW){
+    document.getElementById('pwOverlay').classList.remove('show');
+    if(pwTarget==='gallery'){document.getElementById('imgUp').click();}
+    else if(typeof pwTarget==='number'){doEmbed(pwTarget);}
+    pwTarget=null;
+  } else {
+    var inp=document.getElementById('pwInp');
+    document.getElementById('pwErr').textContent='Incorrect password. Please try again.';
+    inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');
+    inp.value='';
+  }
+}
+
+/* ── GALLERY ── */
+function addImages(e){
+  var grid=document.getElementById('gGrid');
+  if(grid.querySelector('.g-ph'))grid.innerHTML='';
+  Array.from(e.target.files).forEach(function(f){
+    var r=new FileReader();
+    r.onload=function(ev){
+      var d=document.createElement('div');d.className='g-item';
+      d.style.cssText='background:url('+ev.target.result+') center/cover no-repeat;border:2px solid rgba(13,37,84,.2)';
+      grid.appendChild(d);
+    };r.readAsDataURL(f);
+  });
+}
+
+/* ── VIDEOS ── */
+var vidData=[
+  {title:'Lecture 1 \u2014 Wise for Salvation',desc:'Fr. Abraham Azmy \u00B7 Saturday, June 6'},
+  {title:'Lecture 2 \u2014 The Living Word',desc:'Fr. Abraham Azmy \u00B7 Saturday, June 6'},
+  {title:'Lecture 3 \u2014 The Servant\u2019s Role',desc:'Fr. Abraham Azmy \u00B7 Saturday, June 6'},
+  {title:'Lecture 4 \u2014 A Call to Service',desc:'Fr. Armia Toufiles \u00B7 Sunday, June 7'},
+  {title:'Liturgy \u0026 Worship',desc:'Saturday Morning Liturgy \u00B7 June 6'},
+  {title:'Retreat Highlights',desc:'Fellowship, Games \u0026 Memories'}
+];
+
+function getYTId(url){var m=url.match(/(?:youtu\.be\/|v=|\/embed\/|\/v\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null;}
+
+function buildVideos(){
+  var grid=document.getElementById('vidGrid');grid.innerHTML='';
+  vidData.forEach(function(v,i){
+    var card=document.createElement('div');card.className='vid-card';
+    card.innerHTML='<div class="vid-thumb" id="vthumb'+i+'"><div class="play-wrap">\u25B6</div></div>'
+      +'<div class="vid-info"><div class="vid-title">'+v.title+'</div><div class="vid-desc">'+v.desc+'</div></div>'
+      +'<div class="vid-url-row">'
+      +'<input class="vid-url-inp" id="vurl'+i+'" placeholder="Paste YouTube URL\u2026"/>'
+      +'<button class="vid-url-btn" onclick="requestPw('+i+')">Embed</button>'
+      +'</div>';
+    grid.appendChild(card);
+  });
+}
+
+function doEmbed(i){
+  var url=document.getElementById('vurl'+i).value.trim();
+  var id=getYTId(url);
+  if(!id){alert('Please paste a valid YouTube URL first, then click Embed.');return;}
+  var thumb=document.getElementById('vthumb'+i);
+  thumb.innerHTML='<iframe class="yt-embed" src="https://www.youtube.com/embed/'+id+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>';
+}
+
+buildVideos();
+</script>
+</body>
+</html>
